@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+TARGET="$1"
+FILE="$2"
+
+if [ "$TARGET" = "both" ] || [ "$TARGET" = "DP-3" ]; then
+    awww img -o DP-3 "$FILE" --resize crop --transition-type grow --transition-pos center --transition-fps 165
+fi
+
+if [ "$TARGET" = "both" ] || [ "$TARGET" = "HDMI-A-1" ]; then
+    PORTRAIT_TMP="/tmp/awww-portrait-fit.png"
+    magick "${FILE}" \
+        \( -clone 0 -resize 1080x1920^ -gravity center -extent 1080x1920 -blur 0x25 -brightness-contrast -15x0 \) \
+        \( -clone 0 -resize 1080x1920 \) \
+        -delete 0 -gravity center -composite "$PORTRAIT_TMP" 2>/dev/null
+
+    awww img -o HDMI-A-1 "$PORTRAIT_TMP" --resize fit --transition-type grow --transition-pos center --transition-fps 60
+fi
