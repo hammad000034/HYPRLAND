@@ -17,6 +17,7 @@ neovim
 pavucontrol
 piper
 playerctl
+proton-vpn-gtk-app
 resources
 rofi
 satty
