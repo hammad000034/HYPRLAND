@@ -20,15 +20,17 @@ fi
 BACKUP_DIR="$HOME/.config-backup-$(date +%Y%m%d-%H%M%S)"
 echo "==> Backing up existing configs (if any) to $BACKUP_DIR..."
 mkdir -p "$BACKUP_DIR"
-for dir in alacritty hypr rofi; do
+for dir in alacritty fastfetch hypr rofi; do
     if [ -d "$HOME/.config/$dir" ]; then
         cp -r "$HOME/.config/$dir" "$BACKUP_DIR/"
     fi
 done
+[ -f "$HOME/.zshrc" ] && cp "$HOME/.zshrc" "$BACKUP_DIR/.zshrc"
 
-echo "==> Deploying Hyprland, Rofi, and Alacritty configs..."
+echo "==> Deploying Hyprland, Rofi, Alacritty, Fastfetch, and Zsh configs..."
 mkdir -p "$HOME/.config"
 cp -r .config/* "$HOME/.config/"
+[ -f .zshrc ] && cp .zshrc "$HOME/.zshrc"
 chmod +x "$HOME/.config/hypr/scripts/"*.sh
 
 echo "==> Starting awww-daemon..."

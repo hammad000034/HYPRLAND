@@ -1,9 +1,14 @@
 {
   "$schema": "https://github.com",
   "logo": {
-    "type": "small",
+    "type": "file",
+    "source": "~/.config/fastfetch/anime.txt",
+    "color": {
+      "1": "38;2;137;180;250"
+    },
     "padding": {
-      "right": 2
+      "top": 1,
+      "right": 3
     }
   },
   "display": {
